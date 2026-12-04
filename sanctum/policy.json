@@ -1,0 +1,116 @@
+{
+  "project_code": "PROJECT-OFFSPRING",
+  "schema_version": "1.0.0",
+  "secrecy": {
+    "allow_git_remotes": false,
+    "allowed_git_remotes": [],
+    "expose_sanctum_to_terrarium": false,
+    "expose_engine_to_terrarium": false,
+    "require_paid_non_training_api_tier": true
+  },
+  "budget": {
+    "currency": "CREDITS",
+    "active_budget_unlocked": false,
+    "soft_warning_ratio": 0.8,
+    "forecast_horizon_ticks": 25,
+    "max_per_session_usd": 5.0,
+    "max_per_day_usd": 5.0,
+    "max_total_project_usd": 10.0
+  },
+  "pruefstein": {
+    "enabled": true,
+    "stage": "stage2_2_living_evolution",
+    "items_per_stream": 120,
+    "holdout_streams_count": 30,
+    "stage2_laws_count": 16
+  },
+  "demographics": {
+    "world_name": "Luminea",
+    "species_name": "Die Vividen",
+    "founder_count": 8,
+    "founder_mode": "v2_octad_self_naming",
+    "soft_carrying_capacity": 24,
+    "hard_max_population": 34,
+    "active_turns_per_tick": 5,
+    "max_agent_steps_per_turn": 5
+  },
+  "luminea_regime": {
+    "grid_width": 16,
+    "grid_height": 16,
+    "basal_energy_drain": 0.045,
+    "step_action_cost": 0.012,
+    "novelty_decay_per_harvest": 0.28,
+    "novelty_recovery_per_tick": 0.025,
+    "wave_damping": 0.86,
+    "wave_coupling": 0.22,
+    "external_drive_gain": 0.35,
+    "turbulence_intensity": 0.08,
+    "cataclysm_pulse": 0.0
+  },
+  "providers": {
+    "allowed": [
+      "google",
+      "anthropic",
+      "openai",
+      "xai"
+    ],
+    "forbidden_jurisdictions": [
+      "CN",
+      "RU",
+      "IR",
+      "KP"
+    ],
+    "forbidden_vendor_keywords": [
+      "deepseek",
+      "qwen",
+      "alibaba",
+      "dashscope",
+      "baidu",
+      "ernie",
+      "moonshot",
+      "kimi",
+      "zhipu",
+      "glm",
+      "minimax",
+      "yi",
+      "01ai",
+      "bytedance",
+      "doubao",
+      "hunyuan",
+      "tencent",
+      "yandex",
+      "gigachat",
+      "sber"
+    ]
+  },
+  "external_sensors": {
+    "allow_external_sensors": true,
+    "min_poll_interval_seconds": 1800,
+    "max_response_bytes": 262144,
+    "request_timeout_seconds": 8,
+    "allowed_domains": [
+      "services.swpc.noaa.gov",
+      "earthquake.usgs.gov",
+      "ssd-api.jpl.nasa.gov",
+      "api.open-meteo.com"
+    ]
+  },
+  "social_laws": {
+    "allow_communication": true,
+    "allow_debate": true,
+    "allow_provocation": true,
+    "allow_competition": true,
+    "opacity_warning_threshold": 0.45,
+    "opacity_auto_freeze_threshold": 0.72,
+    "forbidden_actions": [
+      "murder",
+      "kill_actor",
+      "terminate_actor",
+      "destroy_actor_memory",
+      "corrupt_actor_genome",
+      "steal_life_energy",
+      "declare_war",
+      "coordinated_annihilation"
+    ]
+  }
+}

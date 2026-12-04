@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=teal!70!black,
+  citecolor=blue!60!black
+}
+
+\title{\textbf{Heterogeneous Multi-LLM Residual Decomposition and Reusable Code Tools for Extrapolative Symbolic Law Discovery: An Exploratory Benchmark and Methodological Audit}}
+
+\author{
+  \textbf{Martin Schweizer}\\
+  \small Independent AI Research (\texttt{luminea-research.org}), Munich, Germany
+}
+\date{December 3, 2026 \quad$\cdot$\quad \emph{Exploratory Preprint}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Evaluating whether multi-agent large language model (LLM) pipelines discover genuine mathematical relationships rather than recalling memorized formulas or overfitting local samples requires benchmarks immune to pre-training contamination. We introduce \emph{Pr\"ufstein}, an active-probing symbolic law discovery benchmark in which solvers query synthetic multi-variable and stateful systems inside a small near-field domain ($[0,25]$ for floats, $[1,30]$ for integers, length $1\dots 10$ for sequences) and submit an executable Python function evaluated once across 1,000 unseen far-field points ($[30,320]$, $[150,3200]$, or length $13\dots 20$). Using eight frozen commercial LLM endpoints across four providers (Google Gemini, Anthropic Claude, OpenAI GPT, and xAI Grok), we conducted an exploratory comparison of three pipelines across $N=52$ blind laws ($k=1$ run per cell) in three sequential batches under matched nominal per-task API cost ceilings: (A) a multi-restart single-model pool, (B) a single-lineage iterative mutation loop (\emph{FunSearch}-style), and (C) a multi-component pipeline combining two-provider sequential residual decomposition, a brief critique prompt, and reusable Python diagnostic scripts. On the primary endpoint---exact far-field law recovery---Group~C solved 17/52 laws (32.7\%, 95\% Wilson CI $[21.5\%, 46.2\%]$) compared to 13/52 (25.0\%, $[15.2\%, 38.2\%]$) for Group~A (5:1 discordant pairs, two-sided exact McNemar $p=0.2188$) and 13/52 (25.0\% recorded; $14/52 = 26.9\%$ $[16.8\%, 40.3\%]$ after correcting a Wave-1 sandbox \texttt{range} limit) for Group~B. This difference is not statistically significant. Auditing actual expenditure and secondary metrics reveals three methodological findings: (1) Group~B's 18-step turn limit terminated runs before reaching the nominal cost cap, spending only $0.60\times$ of Group~A's direct API cost while matching its solve rate---making Group~B the most cost-efficient arm per unit of direct spend; (2) Group~C's lower overall probe count (62.9 vs.\ 109.4 queries/law) is primarily a budget-cutoff artifact on failed tasks (72.2 vs.\ 128.2 queries), because multi-stage LLM calls consume $\sim 70\%$ of the per-task cap upfront, whereas on solved laws Group~B used the fewest queries (23.7 vs.\ 43.6 for C and 53.1 for A); and (3) including prior tool-generation compute raises Group~C's cumulative spend from $0.97\times$ (direct) to $1.25\times$ of Group~A. Because Group~C bundled multiple mechanisms without isolated ablations and underwent modifications between batches, causal attribution remains open. We report full per-class results, all 20 generator sub-templates, prompt structures, and pre-registration requirements for confirmatory testing.
+\end{abstract}
+
+\section{Introduction \& Related Work}
+Pairing code-generating LLMs with automated evaluators enables iterative discovery of heuristics and mathematical functions, as demonstrated in \emph{ELM}~\cite{elm}, \emph{FunSearch}~\cite{funsearch}, \emph{EoH}~\cite{eoh}, \emph{Eureka}~\cite{eureka}, \emph{AlphaEvolve}~\cite{alphaevolve}, and self-modifying coding agents~\cite{dgm}. Multi-parent variation via language models has been explored in \emph{Language Model Crossover (LMX)}~\cite{lmx} and \emph{EvoPrompt}~\cite{evoprompt}, while reusable Python skill libraries build on \emph{Voyager}~\cite{voyager} and \emph{LATM}~\cite{latm}. In symbolic equation discovery (\emph{PySR}~\cite{pysr}, \emph{SRBench}~\cite{srbench}, \emph{AI Feynman}~\cite{aifeynman}, \emph{LLM-SR}~\cite{llmsr}), synthetic theorem proving (\emph{AlphaGeometry}~\cite{alphageom}), and anti-memorization suites (\emph{LLM-SRBench}~\cite{llmsrbench}), preventing pre-training recall is essential. Unlike \emph{LMX}, which crosses independent parent candidates directly, our exploratory Group~C pipeline fits boundary slices with Provider~$p_1$, passes exact residuals $\delta y = y - f_1(x)$ to Provider~$p_2 \neq p_1$, and synthesizes code using pre-generated diagnostic scripts---combining functional residual boosting with heterogeneous multi-agent collaboration~\cite{debate,moa}. All underlying LLMs remained frozen commercial APIs and all environments were deterministic Python simulations.
+
+\section{Benchmark Design: Preliminary Packing Test and \emph{Pr\"ufstein} Classes}
+A preliminary test on simulated online 3D vector bin packing ($N=30$ streams $\times 120$ items, with co-phase interference penalties $\propto \cos^2(\pi\Delta\phi)$) yielded a null result due to ceiling saturation: Group~C's 36-line heuristic averaged 41.13 containers vs.\ 41.30 for \emph{First-Fit}, 41.37 for Groups~A and B, and 42.10 for the \emph{Dot-Product} heuristic~\cite{panigrahy} (Wilcoxon $p=0.414$; hindsight bound 40.93).
+
+To eliminate ceiling compression and pre-training recall, the \emph{Pr\"ufstein} symbolic benchmark generates anonymous functions over disjoint pseudo-random seed ranges (\texttt{random.Random}) across four classes (5 sub-templates/class; all 20 templates are listed in Appendix~\ref{app:templates}):
+\begin{enumerate}
+  \item \textbf{Class I (Continuous Nonlinear, \texttt{uvw\_float}):} Radicals, rational denominators, logarithms, and cosines. Lab: $[0,25]^3$; far test: $u\in[45,320], v\in[35,300], w\in[30,280]$.
+  \item \textbf{Class II (Discrete Number Theory, \texttt{uvw\_int}):} Exact integer combinations of $\gcd, \operatorname{lcm}, \tau(n), \Omega(n), \omega(n), \operatorname{sopfr}(n), \varphi(n)$, and modulo residues. Lab: $\{1,\dots,30\}^3$; far test: $\{150,\dots,3200\}^3$.
+  \item \textbf{Class III (Stateful Automata, \texttt{seq\_int/float}):} Thresholded, polarity-flipping, damped second-order, or modular recurrences. Lab length: $1\dots 10$; far length: $13\dots 20$.
+  \item \textbf{Class IV (Two-Stage Compositional):} Coupled intermediate invariants $y = G(I_1, I_2)$.
+\end{enumerate}
+Solvers receive 14 initial samples, query up to 16 near-field points per \texttt{probe\_system} call, validate candidates on 40 near-field points inside an AST-restricted wrapper (bounding loops to 20,000 steps; not security-proof against adversarial escapes), and are scored once on 1,000 far-field points: exact integer match for integers, or $\max_i |\hat{y}_i - y_i| / \max(1,|y_i|) < 10^{-4}$ across all 1,000 points for floats. Fitting 20-term cubic polynomials via ordinary least squares to all 54 near-field points solved 0/21 continuous \texttt{uvw\_float} holdout laws (minimum far-field max-relative error $20.9\times$, median $610.4\times$).
+
+\section{Solver Pipelines and Sequential Batch Protocol}
+All arms shared eight frozen endpoints across Google (\texttt{gemini-3.1-pro-preview}/\texttt{3-flash-preview}), Anthropic (\texttt{claude-sonnet-4-6}/\texttt{haiku-4-5}), OpenAI (\texttt{gpt-5.2}/\texttt{5-mini}), and xAI (\texttt{grok-4.20-0309-reasoning}/\texttt{non-reasoning}), with $k=1$ run per cell ($T=0.25\text{--}0.48$). \textbf{Group~A} ran independent 3-step restarts rotating across all four providers. \textbf{Group~B} ran up to 18 single-lineage mutation steps per law (\texttt{law\_index mod 4}); switching to fast calls after Step~8 caused it to hit the 18-step limit before the nominal cost cap, spending $0.60\times$ of Group~A's direct cost. \textbf{Group~C} combined 3--7 reusable Python diagnostic scripts, Stage-1 slice fitting ($p_1$), Stage-2 residual fitting on $\delta y$ ($p_2\neq p_1$), and Stage-3 critique + synthesis (plus \texttt{\# WORKBENCH} script execution in Batch~3). Normalized to Group~A's direct spend ($1.00\times$), Group~C spent $0.97\times$ directly and $1.25\times$ inclusive of prior tool-generation compute. Three batches ran chronologically---\textbf{Batch~1 ($1.00\times$ cap, $N=16$, solved 3/3/4) $\to$ Batch~2 ($1.67\times$ cap, $N=20$, solved 5/6/8) $\to$ Batch~3 ($1.33\times$ cap, $N=16$, solved 5/4[5*]/5)}---with pipeline updates between batches and no external pre-registration.
+
+\section{Results and Artifact Audits}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\caption{Exact Discovery Rates with 95\% Wilson CIs and Secondary Metric Audit ($N=52$ Blind Laws)}
+\label{tab:results}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Category / Metric} & \textbf{Group A (Solo)} & \textbf{Group B (Mutation)} & \textbf{Group C (Pipeline)} & \textbf{Notes / Statistical Test} \\
+\midrule
+Class I: Continuous ($n=13$) & 7/13 (53.8\%) & 6/13 (46.2\%) & 10/13 (76.9\%) & Main source of C margin \\
+Class II: Num.\ Theory ($n=13$) & 0/13 (0.0\%) & 0/13 (1/13*) & 0/13 (0.0\%) & *Wave-1 \texttt{range(1024)} limit \\
+Class III: Automata ($n=13$) & 6/13 (46.2\%) & 7/13 (53.8\%) & 6/13 (46.2\%) & Parity across arms \\
+Class IV: Compositional ($n=13$) & 0/13 (0.0\%) & 0/13 (0.0\%) & 1/13 (7.7\%) & \texttt{S21-IV-01} ($4z/(1+q^2)+2q$) \\
+\midrule
+\textbf{Pooled Exact Solved ($N=52$)} & \textbf{13/52 (25.0\%)} & \textbf{13/52 (25.0\% / 26.9\%*)} & \textbf{17/52 (32.7\%)} & 5:1 vs.\ A, McNemar $p=0.219$ \\
+95\% Wilson Binomial CI & $[15.2\%, 38.2\%]$ & $[15.2\%, 38.2\%]$ ($[16.8\%, 40.3\%]^*$) & $[21.5\%, 46.2\%]$ & Overlapping CIs ($k=1$) \\
+\midrule
+Mean Probes (All $N=52$) & 109.4 & 80.4 & 62.9 & Driven by failed-law cutoff \\
+Mean Probes (Solved Laws Only) & 53.1 ($n=13$) & 23.7 ($n=13$) & 43.6 ($n=17$) & B lowest on solved tasks \\
+Mean Probes (Failed Laws Only) & 128.2 ($n=39$) & 99.3 ($n=39$) & 72.2 ($n=35$) & C spends $\sim 70\%$ cap on LLM calls \\
+Mean LOC (Mutually Solved $n=9$) & 10.67 LOC & 9.89 LOC & 8.44 LOC & A$\cap$C ($n=12$): $p=0.218$ (n.s.) \\
+Relative Spend vs.\ A (Direct [Incl.]) & 1.00 [1.00] & 0.60 [0.60] & 0.97 [1.25] & B most efficient per direct spend \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Key Findings.} (1) The pooled 17/52 vs.\ 13/52 discovery difference is not statistically significant ($p=0.2188$), and Group~B achieved the highest efficiency per unit of direct expenditure ($25.0\%/26.9\%^*$ at $0.60\times$ spend). (2) Group~C's lower overall probe count is a budget-cutoff artifact on failed tasks (72.2 vs.\ 128.2 probes). (3) Across batches ($25.0\%$ at $1.00\times$, $31.2\%$ at $1.33\times$, $40.0\%$ at $1.67\times$), upfront multi-stage overhead starved final submissions after \texttt{\# WORKBENCH} calls in four Batch-3 runs, suggesting a cost-overhead hypothesis; however, confounded law sets (Group~A scored higher at $1.33\times$ than $1.67\times$), pipeline edits, and wide CIs preclude claiming a verified threshold law.
+
+\section{Discussion, Reproducibility, and AI-Use Disclosure}
+Confirmatory testing requires six elements: (1) factorial ablations separating true independent crossover from sequential residual boosting, diagnostic scripts, and critique prompts; (2) true expenditure parity (removing premature step limits on mutation baselines and amortizing Group~C's $1.25\times$ total spend across baselines); (3) intermediate-difficulty calibration for Classes~II and IV (whose floor effects left only 26/52 laws discriminating between arms) alongside classical non-LLM symbolic regression baselines such as \emph{PySR}~\cite{pysr}; (4) $N\ge 120\text{--}200$ discriminating laws assuming an $\sim 12\%$ discordant-pair rate ($6/52 = 11.5\%$ observed here) with $k\ge 3\text{--}5$ seeds per cell; (5) frozen-codebase budget curves; and (6) external pre-registration.
+
+\textbf{Code \& Data Availability.} A self-contained release package (\texttt{v1.0.0}: \texttt{engine/}, \texttt{tests/}, Group~C diagnostic scripts, normalized JSON results in \texttt{data/} for all 52 laws, and \texttt{scripts/verify\_paper\_results.py}) is published under Apache-2.0 / CC-BY-4.0 alongside this preprint at \url{https://luminea-research.org}.
+
+\textbf{AI-Assistance \& Model-Overlap Disclosure.} Martin Schweizer is the sole author and bears full responsibility for this work. Per COPE, ICMJE, and arXiv policies, AI tools are not listed as co-authors. Code implementation, verification scripts, and manuscript drafting were assisted by Google's \textbf{Antigravity} environment (powered by Gemini models). Because Google Gemini also served as one of the four evaluated subject model families (rotated deterministically via \texttt{law\_index mod 4}), this overlap is explicitly disclosed.
+
+\appendix
+\section{Prompt Structures Across Arms}
+All arms received identical schema hints, observed samples, and \texttt{LAB\_RULES\_BLOCK} (pure \texttt{def run(inputs, state):} without \texttt{import}, \texttt{lambda}, \texttt{try/except}, or \texttt{\_dunder} attributes; \texttt{math}, \texttt{statistics}, \texttt{divmod} available; 1,000-point far-field warning; choice between JSON \texttt{probe\_system} up to 16 points or Python code). Group~A ran 2 probe turns + 1 submit turn per restart; Group~B alternated probe and submit up to 18 steps with counterexamples; Group~C prepended diagnostic JSON outputs, ran Stage-1 slice probe/submit ($p_1$), Stage-2 residual probe/submit ($p_2\neq p_1$) on $\delta y$, and Stage-3 fast critique + alternating synthesis.
+
+\section{All 20 Generator Sub-Templates (\texttt{engine/pruefstein\_stage2.py})}
+\label{app:templates}
+\footnotesize
+\begin{tabularx}{\textwidth}{llXl}
+\toprule
+\textbf{ID} & \textbf{Type} & \textbf{Exact Oracle Equation} & \textbf{Parameter Choices} \\
+\midrule
+I.0 & \texttt{uvw\_float} & $(au^2+bvw)/(u+c) + d(u-v)^2$ & $a\!\in\!\{2..5\}, b\!\in\!\{2,3,5,6\}, c\!\in\!\{2..5\}, d\!\in\!\{0.5,1.5,2\}$ \\
+I.1 & \texttt{uvw\_float} & $a\sqrt{u^2+bv^2} + cw^2/(u+d)$ & $a\!\in\!\{2,3,4\}, b\!\in\!\{4,9,16\}, c\!\in\!\{2,3,5\}, d\!\in\!\{1,2,4\}$ \\
+I.2 & \texttt{uvw\_float} & $a(uv-w^2)/(u+v+b) + cuw + dv$ & $a\!\in\!\{3,4,6\}, b\!\in\!\{2,3,5\}, c\!\in\!\{0.5,1.5,2\}, d\!\in\!\{2,3,4\}$ \\
+I.3 & \texttt{uvw\_float} & $au\ln(1+bv) + c(w-u)^2 + dv\cos(\pi(u-w)/p)$ & $a\!\in\!\{2,3,4\}, b\!\in\!\{1,2,3\}, c\!\in\!\{0.5,1,1.5\}, d\!\in\!\{2,4,6\}, p\!\in\!\{2,4\}$ \\
+I.4 & \texttt{uvw\_float} & $auv/(w+c) + b\sqrt{v^2+w^2} + du^2$ & $a\!\in\!\{2,3,4\}, b\!\in\!\{2,4,5\}, c\!\in\!\{1,2,3\}, d\!\in\!\{0.5,1.5,2.5\}$ \\
+II.0 & \texttt{uvw\_int} & $a\gcd(u,v)^2 + b\tau(u)w + c(v\bmod p)$ & $a\!\in\!\{2,3,4\}, b\!\in\!\{2,3,5\}, c\!\in\!\{1,2,3\}, p\!\in\!\{5,7,11\}$ \\
+II.1 & \texttt{uvw\_int} & $a\Omega(u)w + b\operatorname{lcm}(u,v) + c((u+w)\bmod p)$ & $a\!\in\!\{2,3,5\}, b\!\in\!\{1,2,3\}, c\!\in\!\{2,4\}, p\!\in\!\{5,7\}$ \\
+II.2 & \texttt{uvw\_int} & $a\operatorname{sopfr}(u)v + b\omega(v)w^2 + c\gcd(u,w)$ & $a\!\in\!\{2,3\}, b\!\in\!\{2,4\}, c\!\in\!\{3,5\}$ \\
+II.3 & \texttt{uvw\_int} & $a\varphi(u) + (bvw \text{ if } \gcd(u,v)\!=\!1 \text{ else } c\gcd(u,v)\!+\!w)$ & $a\!\in\!\{2,3,4\}, b\!\in\!\{2,3\}, c\!\in\!\{4,5,7\}$ \\
+II.4 & \texttt{uvw\_int} & $a\operatorname{lcm}(u,w) + b\tau(v)u + c(w\bmod p)$ & $a\!\in\!\{2,3,4\}, b\!\in\!\{2,3,5\}, c\!\in\!\{1,2,4\}, p\!\in\!\{5,7,11\}$ \\
+III.0 & \texttt{seq\_int} & $s_t = a s_{t-1} + b(x_t-\theta)^2 \text{ if } x_t>\theta \text{ else } s_{t-1}+cx_t$ & $\theta\!\in\!\{3,4,5\}, a,b\!\in\!\{2,3\}, c\!\in\!\{1,2\}$ \\
+III.1 & \texttt{seq\_int} & $\text{flip } p_t=-p_{t-1}\text{ if } x_t\ge\theta;\; s_t = a s_{t-1} + p_t b x_t + c$ & $\theta\!\in\!\{4,5,6\}, a\!\in\!\{2,3\}, b\!\in\!\{2,3,4\}, c\!\in\!\{1,2\}$ \\
+III.2 & \texttt{seq\_float} & $v_t = d v_{t-1} + a x_t - b p_{t-1},\; p_t = p_{t-1} + v_t$ & $d\!\in\!\{0.5,0.75\}, a\!\in\!\{2,3\}, b\!\in\!\{0.25,0.5\}$ \\
+III.3 & \texttt{seq\_int} & $q_t = a s_{t-1}+bx_t,\; s_t = (q_t\bmod m) + d\lfloor q_t/m\rfloor$ & $s_0\!\in\!\{1,2\}, a\!\in\!\{3,4\}, b\!\in\!\{2,5\}, m\!\in\!\{11,13,17\}, d\!\in\!\{2,3\}$ \\
+III.4 & \texttt{seq\_float} & $s_t = a s_{t-1} + b x_t^2 \text{ if } x_t\ge\theta \text{ else } a s_{t-1} + c x_t$ & $\theta\!\in\!\{4,5\}, a\!\in\!\{0.5,0.75\}, b\!\in\!\{2,3\}, c\!\in\!\{1.5,2.5\}$ \\
+IV.0 & \texttt{uvw\_float} & $z=u^2+av^2,\; q=v-cw,\; y = bz/(1+q^2) + dq$ & $a\!\in\!\{2,3,4\}, b\!\in\!\{3,4,6\}, c\!\in\!\{2,3\}, d\!\in\!\{1.5,2,2.5\}$ \\
+IV.1 & \texttt{uvw\_int} & $g=\gcd(u,v),\; y = ag^2\tau(w) + b(u/g+v/g)(w\bmod p)$ & $a\!\in\!\{2,3\}, b\!\in\!\{2,3,4\}, p\!\in\!\{5,7\}$ \\
+IV.2 & \texttt{uvw\_float} & $z=uv-aw^2;\; y = (bz \text{ if } z\ge 0 \text{ else } -dz^2) + c(u+v)$ & $a\!\in\!\{2,3\}, b\!\in\!\{2,3,4\}, c\!\in\!\{2,5\}, d\!\in\!\{0.5,1.5\}$ \\
+IV.3 & \texttt{seq\_u\_int} & $e=\sum (ax \text{ if } 2\mid x \text{ else } bx^2),\; y = e\gcd(e,u)+c\tau(u)$ & $a\!\in\!\{2,3\}, b\!\in\!\{1,2\}, c\!\in\!\{3,5\}$ \\
+IV.4 & \texttt{uvw\_float} & $r=\sqrt{u^2+av^2},\; q=(u+bw)/(v+c),\; y = rq + dw$ & $a\!\in\!\{4,9\}, b\!\in\!\{2,3\}, c\!\in\!\{2,4\}, d\!\in\!\{1.5,2.5\}$ \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\begin{thebibliography}{19}
+\bibitem{latm} Cai, T. et al. (2023). Large language models as tool makers. \emph{arXiv:2305.17126}.
+\bibitem{pysr} Cranmer, M. (2023). Interpretable machine learning for science with PySR. \emph{arXiv:2305.01582}.
+\bibitem{debate} Du, Y. et al. (2023). Improving factuality and reasoning through multiagent debate. \emph{arXiv:2305.14325}.
+\bibitem{evoprompt} Guo, Q. et al. (2024). Connecting LLMs with evolutionary algorithms (\emph{EvoPrompt}). \emph{ICLR 2024}.
+\bibitem{srbench} La Cava, W. et al. (2021). Contemporary symbolic regression methods (\emph{SRBench}). \emph{NeurIPS Benchmarks}.
+\bibitem{elm} Lehman, J. et al. (2022). Evolution through large models (\emph{ELM}). \emph{arXiv:2206.08896}.
+\bibitem{eoh} Liu, F. et al. (2024). Evolution of Heuristics (\emph{EoH}). \emph{ICML 2024}.
+\bibitem{eureka} Ma, Y. J. et al. (2024). Eureka: Human-level reward design via coding LLMs. \emph{ICLR 2024}.
+\bibitem{lmx} Meyerson, E. et al. (2023). Language model crossover (\emph{LMX}). \emph{arXiv:2302.12170}.
+\bibitem{alphaevolve} Novikov, A. et al. (2025). AlphaEvolve: A coding agent for scientific and algorithmic discovery. \emph{arXiv:2506.13131}.
+\bibitem{panigrahy} Panigrahy, R. et al. (2011). Heuristics for vector bin packing. \emph{Microsoft Research Tech.\ Report}.
+\bibitem{funsearch} Romera-Paredes, B. et al. (2024). Mathematical discoveries from program search with LLMs (\emph{FunSearch}). \emph{Nature}, 625, 468--475.
+\bibitem{llmsr} Shojaee, P. et al. (2025a). LLM-SR: Scientific equation discovery via programming with LLMs. \emph{ICLR 2025}.
+\bibitem{llmsrbench} Shojaee, P. et al. (2025b). LLM-SRBench: A new benchmark for scientific equation discovery with LLMs. \emph{ICML 2025}.
+\bibitem{alphageom} Trinh, T. H. et al. (2024). Solving olympiad geometry without human demonstrations (\emph{AlphaGeometry}). \emph{Nature}, 625, 476--482.
+\bibitem{aifeynman} Udrescu, S.-M., \& Tegmark, M. (2020). AI Feynman. \emph{Science Advances}, 6(16), eaay2631.
+\bibitem{voyager} Wang, G. et al. (2023). Voyager: An open-ended embodied agent with LLMs. \emph{arXiv:2305.16291}.
+\bibitem{moa} Wang, J. et al. (2024). Mixture-of-Agents enhances LLM capabilities. \emph{arXiv:2406.04692}.
+\bibitem{dgm} Zhang, J. et al. (2025). Darwin G\"odel Machine. \emph{arXiv:2505.22954}.
+\end{thebibliography}
+
+\end{document}
