@@ -1,7 +1,9 @@
 # Prüfstein — Active-Probing Symbolic Law Discovery Benchmark & Multi-LLM Audit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24832776.svg)](https://doi.org/10.5281/zenodo.24832776)
+
 **Author:** Martin Schweizer · Independent AI Research ([luminea-research.org](https://luminea-research.org)), Munich, Germany  
-**Repository:** [github.com/Luminea-Research/pruefstein](https://github.com/Luminea-Research/pruefstein) · **Release:** `1.0.0` · **License:** Apache-2.0 (Code) · CC-BY-4.0 (Data & Manuscripts)
+**Repository:** [github.com/Luminea-Research/pruefstein](https://github.com/Luminea-Research/pruefstein) · **DOI:** [10.5281/zenodo.24832776](https://doi.org/10.5281/zenodo.24832776) · **Release:** `1.0.0` · **License:** Apache-2.0 (Code) · CC-BY-4.0 (Data & Manuscripts)
 
 This repository contains the complete benchmark generators, solver pipelines, normalized empirical logs ($N = 52$ symbolic laws and $N = 30$ online 3D packing streams), unit tests, and trilingual preprint manuscripts for:
 

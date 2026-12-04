@@ -3,7 +3,8 @@ title: "Heterogeneous Multi-LLM Residual Decomposition and Reusable Code Tools f
 message: "If you use the Pruefstein benchmark, code, or dataset, please cite it using the metadata below."
 type: software
 version: "1.0.0"
-date-released: "2026-12-03"
+doi: "10.5281/zenodo.24832776"
+date-released: "2026-12-04"
 url: "https://luminea-research.org"
 repository-code: "https://github.com/Luminea-Research/pruefstein"
 license: "Apache-2.0"
