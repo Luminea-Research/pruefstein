@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-title: "Heterogeneous Multi-LLM Residual Decomposition and Reusable Code Tools for Extrapolative Symbolic Law Discovery: An Exploratory Benchmark and Methodological Audit"
+title: "Two-Stage Residual Fitting Across Language Models and Reusable Code Tools for Symbolic Law Discovery: An Exploratory Benchmark and Methodological Audit"
 message: "If you use the Pruefstein benchmark, code, or dataset, please cite it using the metadata below."
 type: software
-version: "1.0.0"
-doi: "10.5281/zenodo.24832776"
-date-released: "2026-12-04"
+version: "1.0.1"
+doi: "10.5281/zenodo.24832775"
+date-released: "2026-12-08"
 url: "https://luminea-research.org"
 repository-code: "https://github.com/Luminea-Research/pruefstein"
 license: "Apache-2.0"
@@ -19,8 +19,8 @@ keywords:
   - benchmark-contamination
   - multi-agent-systems
 abstract: >-
-  Introduces Pruefstein, an active-probing symbolic law discovery benchmark evaluated via single-shot
-  1,000-point far-field extrapolation, and reports an exploratory N=52 comparison of multi-restart solo
-  models, single-lineage iterative mutation, and a heterogeneous two-stage residual decomposition pipeline
-  with reusable Python diagnostic scripts, including methodological audits of budget-cutoff probe artifacts
-  and unamortized tool-generation costs.
+  Introduces Pruefstein, a symbolic law discovery benchmark with active near-field sampling evaluated
+  once on 1,000 unseen far-field points, and reports an exploratory N=52 comparison of a multi-restart
+  solo model pool, single-lineage iterative mutation, and a two-stage cross-provider residual-fitting
+  pipeline with reusable Python diagnostic scripts, including checks of early budget exhaustion on
+  unsolved tasks and upfront script-generation costs.

@@ -1,13 +1,13 @@
-# Prüfstein — Active-Probing Symbolic Law Discovery Benchmark & Multi-LLM Audit
+# Prüfstein — Symbolic Law Discovery Benchmark with Active Sampling & Multi-LLM Audit
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24832776.svg)](https://doi.org/10.5281/zenodo.24832776)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24832775.svg)](https://doi.org/10.5281/zenodo.24832775)
 
 **Author:** Martin Schweizer · Independent AI Research ([luminea-research.org](https://luminea-research.org)), Munich, Germany  
-**Repository:** [github.com/Luminea-Research/pruefstein](https://github.com/Luminea-Research/pruefstein) · **DOI:** [10.5281/zenodo.24832776](https://doi.org/10.5281/zenodo.24832776) · **Release:** `1.0.0` · **License:** Apache-2.0 (Code) · CC-BY-4.0 (Data & Manuscripts)
+**Repository:** [github.com/Luminea-Research/pruefstein](https://github.com/Luminea-Research/pruefstein) · **DOI (all versions):** [10.5281/zenodo.24832775](https://doi.org/10.5281/zenodo.24832775) · **Release:** `1.0.1` · **License:** Apache-2.0 (Code) · CC-BY-4.0 (Data & Manuscripts)
 
 This repository contains the complete benchmark generators, solver pipelines, normalized empirical logs ($N = 52$ symbolic laws and $N = 30$ online 3D packing streams), unit tests, and trilingual preprint manuscripts for:
 
-> **Heterogeneous Multi-LLM Residual Decomposition and Reusable Code Tools for Extrapolative Symbolic Law Discovery: An Exploratory Benchmark and Methodological Audit** (December 2026).
+> **Two-Stage Residual Fitting Across Language Models and Reusable Code Tools for Symbolic Law Discovery: An Exploratory Benchmark and Methodological Audit** (December 2026).
 
 ## Repository Structure
 

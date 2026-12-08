@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 500" width="1140" height="500" font-family='Segoe UI, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif'>
   <rect width="1140" height="500" fill="#ffffff"/>
   <rect x="12" y="12" width="1116" height="476" rx="10" fill="#fafbfc" stroke="#d0d7de" stroke-width="1.5"/>
-  <text x="570" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Abbildung 1 · Versuchsaufbau: Drei Solver-Pipelines &amp; die Prüfstein-Extrapolations-Klippe</text>
-  <text x="570" y="61" text-anchor="middle" font-size="12" fill="#475569">Identische Basis-LLMs (Gemini, Claude, GPT, Grok) · Aufwand ggü. A: B = 0,60×, C = 0,97× direkt (1,25× inkl. Werkzeug-Vorlauf)</text>
+  <text x="570" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Abbildung 1 · Versuchsaufbau: Drei Suchverfahren &amp; 1.000-Punkte-Fernbereichsprüfung</text>
+  <text x="570" y="61" text-anchor="middle" font-size="12" fill="#475569">Identische Basis-LLMs (Gemini, Claude, GPT, Grok) · Kosten ggü. A: B = 0,60×, C = 0,97× direkt (1,25× inkl. Skript-Vorlauf)</text>
 
   <!-- Col 1 -->
   <rect x="32" y="80" width="336" height="390" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
@@ -10,23 +10,23 @@
   <text x="200" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Vergleichsgruppen: Gruppe A &amp; B</text>
 
   <rect x="48" y="128" width="304" height="156" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
-  <text x="62" y="150" font-size="12.5" font-weight="700" fill="#1e293b">Gruppe A · Multi-Restart Solo-Pool</text>
+  <text x="62" y="150" font-size="12.5" font-weight="700" fill="#1e293b">Gruppe A · Solo-Pool mit Neustarts</text>
   <text x="62" y="173" font-size="11.5" fill="#334155">• Unabhängige 3-Schritt-Sitzungen (2 Fast-</text>
   <text x="62" y="192" font-size="11.5" fill="#334155">  Messrunden + 1 Deep-Formelabgabe)</text>
-  <text x="62" y="214" font-size="11.5" fill="#334155">• Rotiert über alle 4 Modellanbieter</text>
-  <text x="62" y="236" font-size="11.5" fill="#334155">• Kein Transfer zwischen Neustarts</text>
+  <text x="62" y="214" font-size="11.5" fill="#334155">• Wechselt reihum über alle 4 Anbieter</text>
+  <text x="62" y="236" font-size="11.5" fill="#334155">• Kein Zustandstransfer zwischen Neustarts</text>
 
   <rect x="48" y="298" width="304" height="156" rx="6" fill="#fffbeb" stroke="#d97706"/>
-  <text x="62" y="320" font-size="12.5" font-weight="700" fill="#b45309">Gruppe B · Einlinige iterative Mutation</text>
+  <text x="62" y="320" font-size="12.5" font-weight="700" fill="#b45309">Gruppe B · Schrittweise Mutation</text>
   <text x="62" y="343" font-size="11.5" fill="#334155">• FunSearch-artige Einzellinien-Schleife</text>
   <text x="62" y="365" font-size="11.5" fill="#334155">• Max. 18 Schritte (nutzt 0,60× von Gruppe A)</text>
-  <text x="62" y="387" font-size="11.5" fill="#334155">• Mutiert jeweils bestes Programm anhand von</text>
+  <text x="62" y="387" font-size="11.5" fill="#334155">• Ändert jeweils bestes Programm anhand von</text>
   <text x="62" y="406" font-size="11.5" fill="#334155">  40-Punkte-Nahbereichswert &amp; Gegenbeispielen</text>
 
   <!-- Col 2 -->
   <rect x="402" y="80" width="336" height="390" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
   <rect x="402" y="80" width="336" height="34" rx="8" fill="#0f766e"/>
-  <text x="570" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Gruppe C · Multi-LLM-Residuen-Pipeline</text>
+  <text x="570" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Gruppe C · Zweistufige Residuen-Pipeline</text>
 
   <rect x="418" y="128" width="304" height="72" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
   <text x="432" y="149" font-size="12" font-weight="700" fill="#0f766e">Stufe 1 · Schnitt-Modell (Anbieter A)</text>
@@ -35,7 +35,7 @@
 
   <line x1="570" y1="200" x2="570" y2="240" stroke="#0f766e" stroke-width="1.8"/>
   <rect x="438" y="207" width="264" height="22" rx="11" fill="#ecfeff" stroke="#0891b2"/>
-  <text x="570" y="222" text-anchor="middle" font-size="11" font-weight="600" fill="#0e7490">Übergibt Residuen δy = y − f₁(x)</text>
+  <text x="570" y="222" text-anchor="middle" font-size="11" font-weight="600" fill="#0e7490">Übergibt Restfehler δy = y − f₁(x)</text>
   <polygon points="570,244 565,236 575,236" fill="#0f766e"/>
 
   <rect x="418" y="246" width="304" height="72" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
@@ -47,36 +47,36 @@
   <polygon points="570,342 565,334 575,334" fill="#475569"/>
 
   <rect x="418" y="344" width="304" height="110" rx="6" fill="#f8fafc" stroke="#475569"/>
-  <text x="432" y="365" font-size="12" font-weight="700" fill="#1e293b">Stufe 3 · Kritiker + Synthese + Werkzeuge</text>
+  <text x="432" y="365" font-size="12" font-weight="700" fill="#1e293b">Stufe 3 · Kritik + Synthese + Skripte</text>
   <text x="432" y="385" font-size="11" fill="#334155">• Vorab erzeugte Python-Diagnoseskripte (3–7)</text>
   <text x="432" y="403" font-size="11" fill="#334155">• Kurzer Kritiker-Aufruf prüft Restfehler</text>
-  <text x="432" y="421" font-size="11" fill="#334155">• Iterative Synthese (+ opt. # WORKBENCH)</text>
-  <text x="432" y="439" font-size="11" font-weight="600" fill="#b91c1c">• Gebündeltes Paket (ohne Einzel-Ablation)</text>
+  <text x="432" y="421" font-size="11" fill="#334155">• Wechselnde Synthese (+ opt. # WORKBENCH)</text>
+  <text x="432" y="439" font-size="11" font-weight="600" fill="#b91c1c">• Gebündeltes Paket (ohne Einzeltests)</text>
 
   <!-- Col 3 -->
   <rect x="772" y="80" width="336" height="390" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
   <rect x="772" y="80" width="336" height="34" rx="8" fill="#7c2d12"/>
-  <text x="940" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Prüfstein-Prüfprotokoll</text>
+  <text x="940" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Prüfstein-Testprotokoll</text>
 
   <rect x="788" y="128" width="304" height="88" rx="6" fill="#fff7ed" stroke="#ea580c"/>
-  <text x="802" y="149" font-size="12" font-weight="700" fill="#c2410c">1 · Aktives Nahbereichs-Labor</text>
+  <text x="802" y="149" font-size="12" font-weight="700" fill="#c2410c">1 · Aktive Messungen im Nahbereich</text>
   <text x="802" y="169" font-size="11" fill="#334155">14 Startpunkte + probe_system-Abfragen</text>
   <text x="802" y="187" font-size="11" fill="#334155">Floats [0..25] · Ints [1..30] · Seq 1..10</text>
-  <text x="802" y="205" font-size="11" fill="#334155">40-Punkte-Nahbereichs-Validierung</text>
+  <text x="802" y="205" font-size="11" fill="#334155">40-Punkte-Validierung im Nahbereich</text>
 
   <line x1="940" y1="216" x2="940" y2="236" stroke="#c2410c" stroke-width="1.8"/>
   <polygon points="940,240 935,232 945,232" fill="#c2410c"/>
 
   <rect x="788" y="242" width="304" height="106" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
-  <text x="802" y="263" font-size="12" font-weight="700" fill="#b91c1c">2 · 1.000-Punkte-Extrapolations-Klippe</text>
+  <text x="802" y="263" font-size="12" font-weight="700" fill="#b91c1c">2 · 1.000-Punkte-Fernbereichsprüfung</text>
   <text x="802" y="283" font-size="11" fill="#334155">Einmalige Blindprüfung weit außerhalb:</text>
   <text x="802" y="301" font-size="11" fill="#334155">Floats [30..320] · Ints [150..3200] · Seq 13..20</text>
   <text x="802" y="319" font-size="11" font-weight="700" fill="#991b1b">Bestanden: exakter Int oder max rel &lt; 10⁻⁴</text>
   <text x="802" y="337" font-size="11" fill="#475569">Polynom-OLS 3. Grades löst 0/21 (Fehler &gt; 20×)</text>
 
   <rect x="788" y="362" width="304" height="92" rx="6" fill="#f8fafc" stroke="#64748b"/>
-  <text x="802" y="382" font-size="12" font-weight="700" fill="#1e293b">3 · Methodische &amp; Kalibrierungs-Grenzen</text>
-  <text x="802" y="402" font-size="11" fill="#334155">• N = 52 (k = 1; Bodeneffekt in Klasse II &amp; IV)</text>
-  <text x="802" y="420" font-size="11" fill="#334155">• Disjunkte RNG-Seeds (nicht kryptographisch)</text>
-  <text x="802" y="438" font-size="11" fill="#334155">• AST-gefiltertes exec (kein Sicherheitsbeweis)</text>
+  <text x="802" y="382" font-size="12" font-weight="700" fill="#1e293b">3 · Grenzen des Versuchsaufbaus</text>
+  <text x="802" y="402" font-size="11" fill="#334155">• N = 52 (k = 1; Klasse II &amp; IV fast unlösbar)</text>
+  <text x="802" y="420" font-size="11" fill="#334155">• Getrennte RNG-Seeds (nicht kryptographisch)</text>
+  <text x="802" y="438" font-size="11" fill="#334155">• AST-geprüftes exec (keine Sicherheits-Sandbox)</text>
 </svg>

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 440" width="1140" height="440" font-family='Segoe UI, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif'>
   <rect width="1140" height="440" fill="#ffffff"/>
   <rect x="12" y="12" width="1116" height="416" rx="10" fill="#fafbfc" stroke="#d0d7de" stroke-width="1.5"/>
-  <text x="570" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Abbildung 2 · Gepoolte Ergebnisse (N = 52) nach Klassen &amp; Zerlegung des Sonden-Artefakts</text>
-  <text x="570" y="61" text-anchor="middle" font-size="12" fill="#475569">Links: Gelöste Gesetze über alle vier Klassen (je n = 13) · Rechts: Warum der Sonden-Unterschied ein Budget-Abbruchartefakt ist</text>
+  <text x="570" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Abbildung 2 · Ergebnisse (N = 52) nach Klassen &amp; Messpunktzahlen auf gelösten vs. ungelösten Aufgaben</text>
+  <text x="570" y="61" text-anchor="middle" font-size="12" fill="#475569">Links: Gelöste Gesetze über alle vier Klassen (je n = 13) · Rechts: Warum weniger Messpunkte aus früherer Budgeterschöpfung stammen</text>
 
   <!-- Left Panel: Class I..IV (x=32..572, w=540) -->
   <rect x="32" y="80" width="540" height="302" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="302" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">A · Exakt gelöste Gesetze nach Klasse (Gepoolt N = 52, je n = 13)</text>
+  <text x="302" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">A · Exakt gelöste Gesetze nach Klasse (Gesamt N = 52, je n = 13)</text>
 
   <!-- Y axis 0..13: baseline y=308, 13 laws = 182px (14px per law) -->
   <line x1="76" y1="308" x2="548" y2="308" stroke="#334155" stroke-width="1.5"/>
@@ -47,7 +47,7 @@
 
   <!-- Right Panel: Probe Decomposition (x=592..1108, w=516) -->
   <rect x="592" y="80" width="516" height="302" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="850" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">B · Ø Sonden pro Gesetz: Gelöste vs. Ungelöste Gesetze</text>
+  <text x="850" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">B · Ø Messpunkte pro Gesetz: Gelöste vs. Ungelöste Aufgaben</text>
 
   <!-- Y axis 0..140 probes: baseline y=312, 140 probes = 182px (1.3px per probe) -->
   <line x1="638" y1="312" x2="1084" y2="312" stroke="#334155" stroke-width="1.5"/>
@@ -73,7 +73,7 @@
   <rect x="1018" y="218.1" width="28" height="93.9" rx="3" fill="#0d9488"/><text x="1032" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">72</text>
   <text x="1001" y="332" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Nur Ungelöste</text>
 
-  <text x="850" y="355" text-anchor="middle" font-size="10.5" fill="#991b1b">Die Gesamtdifferenz (109,4 vs. 62,9) stammt primär aus Fehlversuchen:</text>
+  <text x="850" y="355" text-anchor="middle" font-size="10.5" fill="#991b1b">Der Gesamtabstand (109,4 vs. 62,9) entsteht bei ungelösten Aufgaben:</text>
   <text x="850" y="371" text-anchor="middle" font-size="10.5" fill="#475569">Gruppe C bindet ~70 % im Vorlauf und erreicht das Limit früher.</text>
 
   <!-- Bottom Legend -->

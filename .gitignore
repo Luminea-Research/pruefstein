@@ -1,11 +1,11 @@
-# Geheimhaltung & Zugangsdaten (Direktive 8)
+# Secrets & credentials
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 
-# Python-Laufzeitdateien
+# Python runtime
 __pycache__/
 *.py[cod]
 *$py.class
@@ -15,7 +15,7 @@ venv/
 sanctum/cache/
 dist/
 
-# Betriebssystem-Artefakte
+# OS artifacts
 Thumbs.db
 Desktop.ini
 .DS_Store
